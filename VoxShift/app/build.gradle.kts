@@ -127,5 +127,5 @@ dependencies {
     implementation("dev.rikka.shizuku:provider:$shizukuVersion")
 
     // Hidden API access inside the Shizuku UserService process (Android 13/14 AudioPolicy)
-    implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.2")
+    implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.1")
 }

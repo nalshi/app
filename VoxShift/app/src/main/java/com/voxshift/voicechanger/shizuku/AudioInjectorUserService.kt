@@ -37,7 +37,7 @@ import kotlin.system.exitProcess
  * Zero memory injection into PUBG Mobile: purely OS-level AudioFlinger / AudioPolicy routing.
  *
  * Known OEM / Qualcomm HAL caveats (Motorola Edge 30 Pro, MyUX Android 13/14):
- *  - `tinymix` / `/dev/snd/*` is denied to `u:r:shell:s0` by SELinux on unrooted builds.
+ *  - `tinymix` / `/dev/snd/` device nodes are denied to `u:r:shell:s0` by SELinux on unrooted builds.
  *  - Some carrier/OEM VoIP fast-paths may still mix the hardware mic with REMOTE_SUBMIX unless
  *    `mutePhysMic = true` is enabled during testing (behavior varies by HAL build).
  */

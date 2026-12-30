@@ -14,10 +14,10 @@ import android.os.ParcelFileDescriptor;
  */
 interface IAudioInjectorService {
     /** Returns the UID the UserService runs as (2000 for ADB shell, 0 for root). */
-    int getUid();
+    int getUid() = 1;
 
     /** Returns SELinux context string for diagnostics (e.g. u:r:shell:s0). */
-    String getSeLinuxContext();
+    String getSeLinuxContext() = 2;
 
     /**
      * Registers an Android AudioPolicy with a LOOPBACK AudioMix matching capture presets
@@ -28,28 +28,28 @@ interface IAudioInjectorService {
      * @param mutePhysMic Attempt to suppress physical mic mix-through while injecting
      * @return Write-end ParcelFileDescriptor for streaming S16LE mono PCM frames, or null on error
      */
-    ParcelFileDescriptor startVirtualMic(int sampleRate, int targetUid, boolean mutePhysMic);
+    ParcelFileDescriptor startVirtualMic(int sampleRate, int targetUid, boolean mutePhysMic) = 3;
 
     /** Stops the virtual AudioTrack drain loop and unregisters the AudioPolicy cleanly. */
-    void stopVirtualMic();
+    void stopVirtualMic() = 4;
 
     /** Returns true if the AudioPolicy mix is currently registered and active. */
-    boolean isRoutingActive();
+    boolean isRoutingActive() = 5;
 
     /** Returns total PCM bytes written to the injected AudioTrack since start. */
-    long getBytesInjected();
+    long getBytesInjected() = 6;
 
     /** Returns last error or status message from the UserService. */
-    String getLastStatusMessage();
+    String getLastStatusMessage() = 7;
 
     /** Executes a read-only shell diagnostic command (e.g. dumpsys audio / thermal info). */
-    String runDiagnosticCommand(String command);
+    String runDiagnosticCommand(String command) = 8;
 
     /** Reads SoC thermal zone temperature in Celsius via shell (returns -1f if SELinux-blocked). */
-    float readSoCTemperatureC();
+    float readSoCTemperatureC() = 9;
 
     /** Grants/updates appops permission for a package (e.g. SYSTEM_ALERT_WINDOW fallback). */
-    boolean setAppOpMode(String packageName, String op, String mode);
+    boolean setAppOpMode(String packageName, String op, String mode) = 10;
 
     /** Shizuku reserved destroy hook — MUST stay transaction 16777114. */
     void destroy() = 16777114;
